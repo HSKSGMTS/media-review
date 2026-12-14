@@ -265,6 +265,15 @@ nav select{margin-left:auto}
 nav .medium{grid-column:1/-1;font-size:14px;grid-row:1;align-self:center}
 nav select{grid-column:3/-1;grid-row:1;width:auto;max-width:100%;font-size:13px;padding-block:4px}
 nav button{grid-row:2}}
+@media screen and (prefers-reduced-motion:no-preference){
+ @keyframes riseIn{from{opacity:.42;translate:0 7px}to{opacity:1;translate:0 0}}
+ @keyframes traceLine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+ @keyframes stationIn{from{transform:scale(.7);opacity:.4}to{transform:scale(1);opacity:1}}
+ .arriving::before{transform-origin:top;animation:traceLine 520ms ease-out backwards}
+ .arriving::after{animation:stationIn 330ms 65ms ease-out backwards}
+ .arriving>:is(.label,.by,.story),footer.arriving>*{animation:riseIn 440ms cubic-bezier(.2,.7,.25,1) backwards}
+ .arriving>.story,footer.arriving>a{animation-delay:55ms}
+}
 </style></head>
 <body>
 <header id="cover">
@@ -301,7 +310,7 @@ nav button{grid-row:2}}
  <select aria-label="Social platform"><option value="all">All platforms</option><option value="facebook">Facebook</option><option value="social">Forum</option></select></nav>
  <div aria-live="polite" class="empty" hidden>No matches. <button type="button" class="clear">Show all</button></div><section class="positive" data-tone="positive"><div class="lead"><div class="label"><h2>Positive</h2><span lang="zh-HK">正面</span></div></div><article lang="zh-HK" data-kind="facebook" id="story-706"><div class="by"><b>卜國明 · Ir Aaron Bok</b><time datetime="2026-12-12T01:56:00+08:00">12月12日 · 01:56</time><span>Facebook</span></div><div class="story"><h3 lang="zh-HK"><a class="" href="https://www.facebook.com/aaronkmbok/posts/pfbid02umjaEMjJ2cv57VMCq5fLhSQepdAvb33CfWJgkJwXQkUNayQDPCJzF4z72MZham8Pl" target="_blank" rel="noopener noreferrer">歡迎港深西部鐵路香港段方案刊憲　打通港深「15分鐘生活圈」加速北部都會區發展<span aria-hidden="true"> ↗</span></a></h3><p>卜國明歡迎港深西部鐵路方案，認為接駁屯馬綫及洪水橋智慧綠色集體運輸系統，可方便居民區內通勤。</p><details><summary>另見 LinkedIn 版本</summary><a href="https://cn.linkedin.com/posts/aaron-bok-legco_%E5%8D%9C%E5%9C%8B%E6%98%8E-%E5%B7%A5%E7%A8%8B%E7%95%8C-%E7%AB%8B%E6%B3%95%E6%9C%83-activity-7537214655459569664-__VW" target="_blank" rel="noopener noreferrer">卜國明原帖 · 12月11日<span aria-hidden="true"> ↗</span></a></details></div></article><article lang="en" data-kind="facebook" id="story-707"><div class="by"><b>香港總商會 · HKGCC</b><time datetime="2026-12-11T11:30:00+08:00">11 Dec · 11:30</time><span>Facebook · Descriptive title</span></div><div class="story"><h3 lang="en"><a class="" href="https://www.facebook.com/hkgcc/posts/pfbid02xF8MrThNyns3LDxA4fU4nFBKX6qb3jcQZXo6dTwtykHHw1EV5arjnSoVvd5ZdYNPl" target="_blank" rel="noopener noreferrer">Chamber members visit Hung Shui Kiu and Kwu Tung North<span aria-hidden="true"> ↗</span></a></h3><p>The Chamber sees local transit as a way to bring homes, jobs and services closer together.</p></div></article></section><section class="negative" data-tone="negative"><div class="lead"><div class="label"><h2>Negative</h2><span lang="zh-HK">負面及疑慮</span></div></div><article lang="zh-HK" data-kind="facebook" id="story-704"><div class="by"><b>莊豪鋒 · Mark Chong</b><time datetime="2026-12-12T15:02:00+08:00">12月12日 · 15:02</time><span>Facebook 觀點</span></div><div class="story"><h3 lang="zh-HK"><a class="" href="https://www.facebook.com/Mark.chonghf/posts/pfbid02tyKZyTcBK389xA8NfytGtw4vEXM8c8DXQ41tVbKKWSVcXu5V2gH4fA1dPpyhtHCCl" target="_blank" rel="noopener noreferrer">洪水橋、元朗南綠色運輸2031先有得搭，區內接駁之外，重鐵骨幹何時拍板？<span aria-hidden="true"> ↗</span></a></h3><p>新屋陸續入伙，通車前巴士和輕鐵能否應付？莊豪鋒亦關注天水圍站人流、轉乘優惠及招標與立法的銜接。</p></div></article></section><section class="neutral" data-tone="neutral"><div class="lead"><div class="label"><h2>Neutral</h2><span lang="zh-HK">中性</span></div></div><article lang="zh-HK" data-kind="facebook" id="story-721"><div class="by"><b>元朗人，人人都係元朗人</b><time datetime="2026-12-13T18:04:00+08:00">12月13日 · 18:04</time><span>Facebook 公開群組 · 原帖節錄</span></div><div class="story"><h3 lang="zh-HK"><a href="https://www.facebook.com/groups/1785136653147268/?multi_permalinks=1786483976345869" target="_blank" rel="noopener noreferrer">元朗南綫接駁天水圍站，幫唔幫到天水圍同元朗街坊出入？<span aria-hidden="true"> ↗</span></a></h3><p>帖文綜合 Now 及無綫報道，邀請街坊提出元朗南綫應途經哪些地點。</p></div></article><article lang="zh-HK" data-kind="social" id="story-5"><div class="by"><b>hkitalk.net</b><time datetime="2026-12-13T12:07:00+08:00">12月13日 · 12:07</time><span>討論區</span></div><div class="story"><h3 lang="zh-HK"><a class="" href="https://www.hkitalk.net/HKiTalk2/forum.php?mod=viewthread&amp;tid=2346348" target="_blank" rel="noopener noreferrer">洪水橋/厦村及元朗南智慧綠色集體運輸系統分三期，洪水橋西線2031年通車<span aria-hidden="true"> ↗</span></a></h3><p>帖文附走線圖及時間表。有人猜測 K75A 和 K75P 會停駛，討論中未見官方確認。</p></div></article><article lang="zh-HK" data-kind="facebook" id="story-705"><div class="by"><b>CS Magazine</b><time datetime="2026-12-13T12:00:00+08:00">12月13日 · 12:00</time><span>Facebook · 標題節錄自內文</span></div><div class="story"><h3 lang="zh-HK"><a class="" href="https://www.facebook.com/permalink.php?story_fbid=pfbid0Fjujp6VYFfJJQWjhtv5nyenCZc7VeChAKbGnoERpCBPSeXLVKJPa2JP9YHoU44b6l&amp;id=61595335085857" target="_blank" rel="noopener noreferrer">洪水橋／厦村及元朗南智慧綠色集體運輸系統全長約16公里，分三期推展<span aria-hidden="true"> ↗</span></a></h3><p>政府向立法會提交文件，預計西線首階段道路工程費約14億380萬元，目標於2031年通車。</p></div></article><article lang="zh-HK" data-kind="facebook" id="story-700"><div class="by"><b>通天社 · TSW Narrative</b><time datetime="2026-12-12T23:43:00+08:00">12月12日 · 23:43</time><span>Facebook 地區新聞</span></div><div class="story"><h3 lang="zh-HK"><a class="" href="https://www.facebook.com/tswnarrative/posts/pfbid0Dm2B6tWdcLVZGbJZ85q9hAxDAaGkAQHWbbdhfUVrxSrSiT1nrn3VfAxNxxUNMV9wl" target="_blank" rel="noopener noreferrer">北都巨變｜洪水橋集運首期造價逾14億 料2035年駁入頌富<span aria-hidden="true"> ↗</span></a></h3><p>延至頌富的路段視乎發展進度及資源分配，流浮山一段仍未有興建時間表。</p><details><summary>首階段有幾多個站？</summary><p><a class="" href="https://www.i-cable.com/?p=534149" target="_blank" rel="noopener noreferrer">有線新聞<span aria-hidden="true"> ↗</span></a>報道首階段設七站。<a class="" href="https://news.now.com/home/local/player?newsId=672964" target="_blank" rel="noopener noreferrer">Now 新聞<span aria-hidden="true"> ↗</span></a>指出十站是整條西綫的總數。</p></details></div></article><article lang="zh-HK" data-kind="facebook" id="story-703"><div class="by"><b>創富路 · Richroad.hk</b><time datetime="2026-12-12T12:17:00+08:00">12月12日 · 12:17</time><span>Facebook</span></div><div class="story"><h3 lang="zh-HK"><a class="" href="https://www.facebook.com/richroad.hk/posts/pfbid035SRHYrYEH4MZEwNin2axqBqXDhVk1HhXhRRKJAzFnTMxGk1BcXyGsjmTm9GwHQNZl" target="_blank" rel="noopener noreferrer">洪水橋西線首期 2031 年啟用<span aria-hidden="true"> ↗</span></a></h3><p>元朗南線擬以約4.5公里專用車道接駁天水圍站，勘查及設計預算為8,640萬元。</p></div></article><article lang="zh-HK" data-kind="facebook" id="story-701"><div class="by"><b>digpin.com</b><time datetime="2026-12-12T12:13:00+08:00">12月12日 · 12:13</time><span>Facebook</span></div><div class="story"><h3 lang="zh-HK"><a class="" href="https://www.facebook.com/digpin/posts/pfbid02e8kA3Cf1vToDDS1cHUn98ws3vBZHrntks48n8xXzDzjQ2VArTomZmCFTsdtUe9UQl" target="_blank" rel="noopener noreferrer">洪水橋西線擬 2031 年啟用<span aria-hidden="true"> ↗</span></a></h3><p>泥圍至物流圈的道路工程預計於2030年完成，測試及試運後，目標於2031年通車。</p></div></article><article lang="zh-HK" data-kind="facebook" id="story-702"><div class="by"><b>將軍澳主場</b><time datetime="2026-12-12T08:10:00+08:00">12月12日 · 08:10</time><span>Facebook 公開群組</span></div><div class="story"><h3 lang="zh-HK"><a class="" href="https://www.facebook.com/groups/1459721640971316/?multi_permalinks=4819626544980792" target="_blank" rel="noopener noreferrer">三鐵匯聚 @ 洪水橋站<span aria-hidden="true"> ↗</span></a></h3><p>帖文介紹洪水橋站三層佈局，分別為高架屯馬綫、地面智慧綠色集體運輸系統及地下跨境鐵路。</p></div></article></section></div></div>
 
-<footer><p>Hong Kong · 14 December 2026</p><a href="#cover">Back to the city ↑</a></footer>
+<footer><p>Updated on 14 December 2026</p><a href="#cover">Back to the city ↑</a></footer>
 </main>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -364,5 +373,30 @@ for(const chapter of $$('.chapter')){
  const reset=()=>{group='all';if(sel)sel.value='all';filter(false)};
  $('.clear',chapter).onclick=()=>{reset();buttons[0].focus({preventScroll:true})};
  $$('a[href="#'+chapter.id+'"]').forEach(a=>a.onclick=reset);
+}
+// Remember only which rows have entered this browser's viewport.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+ const key='media-review:seen:v1';
+ const seen=new Set();
+ try {for(const id of JSON.parse(localStorage.getItem(key)||'[]')) seen.add(id)} catch {}
+ const ids=new WeakMap();
+ const observer=new IntersectionObserver(entries=>{
+  let changed=false;
+  for(const {target,isIntersecting} of entries){
+   if(!isIntersecting) continue;
+   observer.unobserve(target);
+   seen.add(ids.get(target));
+   changed=true;
+   target.classList.add('arriving');
+   setTimeout(()=>target.classList.remove('arriving'),650);
+  }
+  if(changed) try{localStorage.setItem(key,JSON.stringify([...seen]))}catch{}
+ },{threshold:0});
+ for(const row of $$('.listing .lead,.listing article,footer')){
+  const id=row.querySelector('h3 a')?.href || (row.closest('.chapter')?.id+'-'+row.parentElement.dataset.tone);
+  if(seen.has(id)) continue;
+  ids.set(row,id);
+  observer.observe(row);
+ }
 }
 </script></body></html>
