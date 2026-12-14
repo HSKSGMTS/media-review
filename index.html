@@ -266,13 +266,13 @@ nav .medium{grid-column:1/-1;font-size:14px;grid-row:1;align-self:center}
 nav select{grid-column:3/-1;grid-row:1;width:auto;max-width:100%;font-size:13px;padding-block:4px}
 nav button{grid-row:2}}
 @media screen and (prefers-reduced-motion:no-preference){
- @keyframes riseIn{from{opacity:.42;translate:0 7px}to{opacity:1;translate:0 0}}
+ @keyframes riseIn{from{opacity:.18;translate:0 12px}to{opacity:1;translate:0 0}}
  @keyframes traceLine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
  @keyframes stationIn{from{transform:scale(.7);opacity:.4}to{transform:scale(1);opacity:1}}
- .arriving::before{transform-origin:top;animation:traceLine 520ms ease-out backwards}
- .arriving::after{animation:stationIn 330ms 65ms ease-out backwards}
- .arriving>:is(.label,.by,.story),footer.arriving>*{animation:riseIn 440ms cubic-bezier(.2,.7,.25,1) backwards}
- .arriving>.story,footer.arriving>a{animation-delay:55ms}
+ .arriving::before{transform-origin:top;animation:traceLine 820ms ease-in-out var(--arrival) backwards}
+ .arriving::after{animation:stationIn 480ms calc(var(--arrival) + 120ms) ease-out backwards}
+ .arriving>:is(.label,.by,.story),footer.arriving>*,.audit li.arriving>div{animation:riseIn 720ms var(--arrival) cubic-bezier(.2,.7,.25,1) backwards}
+ .arriving>.story,footer.arriving>a{animation-delay:calc(var(--arrival) + 85ms)}
 }
 </style></head>
 <body>
@@ -374,29 +374,18 @@ for(const chapter of $$('.chapter')){
  $('.clear',chapter).onclick=()=>{reset();buttons[0].focus({preventScroll:true})};
  $$('a[href="#'+chapter.id+'"]').forEach(a=>a.onclick=reset);
 }
-// Remember only which rows have entered this browser's viewport.
+// Reveal each visible row once per page load.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
- const key='media-review:seen:v1';
- const seen=new Set();
- try {for(const id of JSON.parse(localStorage.getItem(key)||'[]')) seen.add(id)} catch {}
- const ids=new WeakMap();
  const observer=new IntersectionObserver(entries=>{
-  let changed=false;
-  for(const {target,isIntersecting} of entries){
-   if(!isIntersecting) continue;
+  let step=0;
+  for(const {target,intersectionRatio} of entries){
+   if(intersectionRatio<.18) continue;
    observer.unobserve(target);
-   seen.add(ids.get(target));
-   changed=true;
+   target.style.setProperty('--arrival',Math.min(step++,5)*65+'ms');
    target.classList.add('arriving');
-   setTimeout(()=>target.classList.remove('arriving'),650);
+   setTimeout(()=>target.classList.remove('arriving'),1400);
   }
-  if(changed) try{localStorage.setItem(key,JSON.stringify([...seen]))}catch{}
- },{threshold:0});
- for(const row of $$('.listing .lead,.listing article,footer')){
-  const id=row.querySelector('h3 a')?.href || (row.closest('.chapter')?.id+'-'+row.parentElement.dataset.tone);
-  if(seen.has(id)) continue;
-  ids.set(row,id);
-  observer.observe(row);
- }
+ },{threshold:.18,rootMargin:'0px 0px -36px 0px'});
+ for(const row of $$('.listing .lead,.listing article,#comments .audit li,footer')) observer.observe(row);
 }
 </script></body></html>
