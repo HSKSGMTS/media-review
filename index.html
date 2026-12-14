@@ -266,13 +266,13 @@ nav .medium{grid-column:1/-1;font-size:14px;grid-row:1;align-self:center}
 nav select{grid-column:3/-1;grid-row:1;width:auto;max-width:100%;font-size:13px;padding-block:4px}
 nav button{grid-row:2}}
 @media screen and (prefers-reduced-motion:no-preference){
- @keyframes riseIn{from{opacity:.18;translate:0 12px}to{opacity:1;translate:0 0}}
+ @keyframes textIn{from{opacity:.55}to{opacity:1}}
  @keyframes traceLine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
  @keyframes stationIn{from{transform:scale(.7);opacity:.4}to{transform:scale(1);opacity:1}}
- .arriving::before{transform-origin:top;animation:traceLine 820ms ease-in-out var(--arrival) backwards}
+ .arriving::before{transform-origin:top;animation:traceLine 580ms ease-in-out var(--arrival) backwards}
  .arriving::after{animation:stationIn 480ms calc(var(--arrival) + 120ms) ease-out backwards}
- .arriving>:is(.label,.by,.story),footer.arriving>*,.audit li.arriving>div{animation:riseIn 720ms var(--arrival) cubic-bezier(.2,.7,.25,1) backwards}
- .arriving>.story,footer.arriving>a{animation-delay:calc(var(--arrival) + 85ms)}
+ .arriving>.by>*,.arriving>:is(.label,.story),footer.arriving>*,.audit li.arriving>div{animation:textIn 390ms var(--arrival) ease-out backwards}
+
 }
 </style></head>
 <body>
@@ -381,7 +381,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
   for(const {target,intersectionRatio} of entries){
    if(intersectionRatio<.18) continue;
    observer.unobserve(target);
-   target.style.setProperty('--arrival',Math.min(step++,5)*65+'ms');
+   target.style.setProperty('--arrival',Math.min(step++,4)*35+'ms');
    target.classList.add('arriving');
    setTimeout(()=>target.classList.remove('arriving'),1400);
   }
