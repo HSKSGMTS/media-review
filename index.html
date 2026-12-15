@@ -417,13 +417,14 @@ footer{border-top:1px solid var(--rule)}
 }
 @media screen{#comments .audit li.concern{border-color:var(--rule)}#comments .audit a:hover{text-decoration:underline;text-underline-offset:4px}.listing .story h3 a:hover{color:var(--blue)}}
 
-:root{--support:#087854;--concern:#b23b1b;--unclear:#366680}
+:root{--support:rgb(var(--bar-green));--concern:#b23b1b;--unclear:#366680}
 [data-tone=positive],[data-g=positive],.counts span:nth-child(3),#comments .audit li.support{--tone:var(--support);--sign:"+"}
 [data-tone=neutral],[data-g=neutral],.counts span:nth-child(2),#comments .audit li{--tone:var(--unclear);--sign:"="}
 [data-tone=negative],[data-g=negative],.counts span:first-child,#comments .audit li.concern{--tone:var(--concern);--sign:"−"}
 #comments .counts span,.listing nav button[data-g]:not([data-g=all]),.listing .label h2,.listing .label span,#comments .audit small .stance,.listing article .by .stance{color:var(--tone)}
-#comments .units .c{background:#ff8745}
-#comments .units i:not(.c){background:#78b5c8}
+:root{--bar-orange:255,135,69;--bar-blue:120,181,200;--bar-green:8,120,84}
+#comments .units .c{background:rgb(var(--bar-orange))}
+#comments .units i:not(.c){background:rgb(var(--bar-blue))}
 #comments .audit li small,#comments .audit .concern small{color:#476562}
 .stance,.listing article .by .stance{display:inline-flex;align-items:center;gap:5px;font:600 13px/1.4 Rubik,sans-serif;white-space:nowrap}
 #comments .audit small .stance{margin-right:10px;vertical-align:middle}
@@ -437,7 +438,7 @@ footer{border-top:1px solid var(--rule)}
 @media(max-width:420px){#comments .audit small .stance{font-size:12px;margin-right:7px}.listing article .by{gap:4px 8px}}
 @media screen{#comments .audit a,.story h3 a{text-wrap:balance}}
 @media screen{
- :root{--mint-wash:rgba(211,243,224,.86);--peach-wash:rgba(255,229,214,.86);--blue-wash:rgba(219,237,249,.86)}
+ :root{--mint-wash:rgba(var(--bar-green),.10);--peach-wash:rgba(var(--bar-orange),.15);--blue-wash:rgba(var(--bar-blue),.18)}
  [data-tone="positive"],#comments .audit li.support{--wash:var(--mint-wash)}
  [data-tone="negative"],#comments .audit li.concern{--wash:var(--peach-wash)}
  [data-tone="neutral"],#comments .audit li:not(.concern,.support){--wash:var(--blue-wash)}
