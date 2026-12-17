@@ -596,11 +596,23 @@ const draw={};
    const H=Math.max(.06,o.h*g);box(o.i,o.j,o.w,o.d,0,H,o.c);if(g>.25){x.fillStyle=o.c[0]=='#fff'||o.c[0]=='#fff3e0'?'#4d8f9c':'#ffffffb0';for(let z=.2;z<H-.12;z+=.3){for(let k=.1;k<o.w-.12;k+=.22){const a=[[o.i+k,o.j+o.d,z],[o.i+k+.12,o.j+o.d,z],[o.i+k+.12,o.j+o.d,z+.15],[o.i+k,o.j+o.d,z+.15]];poly(a,x.fillStyle)}for(let k=.12;k<o.d-.12;k+=.24)poly([[o.i+o.w,o.j+k,z],[o.i+o.w,o.j+k+.13,z],[o.i+o.w,o.j+k+.13,z+.15],[o.i+o.w,o.j+k,z+.15]],x.fillStyle)}if(H>1.4)box(o.i+.22,o.j+.3,.32,.36,H,.14,o.c)}};
   const S=[...B].sort((a,b)=>(a.i+a.j)-(b.i+b.j)),vw=()=>{
    const green=['#a4eac1','#009758','#007b48'],glass=['#235450','#143e41','#0e3033'];
+   // Both driving ends use the same profile, mirrored around the centre car.
+   const cab=(base,dir)=>{
+    const nose=(h,j)=>[base+dir*.29*Math.sqrt(Math.max(0,1-(h/.625)**2)),j,h];
+    for(let n=0;n<32;n++){
+     const b=n*.625/32,t=(n+1)*.625/32;
+     const tint=b<.08?'#e3f0e6':b>.57?'#b1edc5':b>.23&&b<.49?'#123c38':'#008951';
+     poly([nose(b,.1),nose(b,.645),nose(t,.645),nose(t,.1)],tint);
+     poly([[base,.645,b],nose(b,.645),nose(t,.645),[base,.645,t]],tint);
+    }
+    for(const j of [.15,.49])poly([nose(.12,j),nose(.12,j+.095),nose(.17,j+.095),nose(.17,j)],'#fffbd4');
+   };
+   cab(car-2.21,-1);
    for(const k of [-2.5,-1.25,0]){
-    const a=car+k;
-    if(k<0)box(a+1.16,.14,.10,.46,.06,.52,glass);
-    const side=(l,r,b,t,color)=>poly([[a+l,.644,b],[a+r,.644,b],[a+r,.644,t],[a+l,.644,t]],color);
-    const len=k===0?.96:1.18;
+    const rear=k===-2.5,a=car+k+(rear?.29:0),len=k===-1.25?1.18:.96;
+    if(k<0)box(a+len-.01,.14,.09,.46,.06,.52,glass);
+    const along=d=>rear?a+len-d:a+d;
+    const side=(l,r,b,t,color)=>poly([[along(l),.644,b],[along(r),.644,b],[along(r),.644,t],[along(l),.644,t]],color);
     box(a,.1,len,.54,0,.6,green);
     side(0,len,0,.083,'#e3f0e6');
     for(const door of [.09,.68]){
@@ -608,19 +620,11 @@ const draw={};
      for(const q of [door+.015,door+.103])side(q,q+.073,.26,.49,glass[1]);
     }
     side(.315,.65,.26,.49,glass[1]);side(.32,.645,.44,.48,'#48847b');
-    if(k<0)side(.91,1.14,.26,.49,glass[1]);
+    if(k===-1.25)side(.91,1.14,.26,.49,glass[1]);
     box(a,.1,len,.54,.58,.045,['#e9fff4','#a0eab9','#65bf84']);
-    box(a+.28,.2,.39,.32,.625,.035,['#c4e6d7','#92bdb3','#68a49c']);
+    box(a+(len-.39)/2,.2,.39,.32,.625,.035,['#c4e6d7','#92bdb3','#68a49c']);
    }
-   // Curved cab with a continuous raked windscreen.
-   const nose=(h,j)=>[car+.96+.29*Math.sqrt(Math.max(0,1-(h/.625)**2)),j,h];
-   for(let n=0;n<24;n++){
-    const b=n*.625/24,t=(n+1)*.625/24;
-    const tint=b<.08?'#e3f0e6':b>.57?'#b1edc5':b>.23&&b<.49?'#123c38':'#008951';
-    poly([nose(b,.1),nose(b,.645),nose(t,.645),nose(t,.1)],tint);
-    poly([[car+.955,.645,b],nose(b,.645),nose(t,.645),[car+.955,.645,t]],tint);
-   }
-   for(const j of [.15,.49])poly([nose(.12,j),nose(.12,j+.095),nose(.17,j+.095),nose(.17,j)],'#fffbd4');
+   cab(car+.96,1);
   };
   {
    S.filter(o=>o.j<0&&!o.stop&&(o.i<17||o.i>30||o.j<-5)).forEach(item);
@@ -675,8 +679,15 @@ const draw={};
    }
    const pier=['#f7ffff','#7498aa','#345173'];
    for(let i=-9;i<41;i+=1.6)box(i,.23,.22,.32,0,.83,pier);
-   box(-12,-.83,60,1.7,.83,.17,['#6695a2','#265376','#364968']);
-   for(const j of [-.6,.12,.63])box(-12,j,60,.05,1,.01,['#fff','#fff','#fff']);
+   box(-12,-.83,60,1.7,.83,.17,['#385965','#265376','#364968']);
+   // Paired guidance marks centred on each running lane, anchored to the deck.
+   for(const centre of [-.37,.37]){
+    for(let n=Math.floor((focus-14)/.29);n<=Math.ceil((focus+14)/.29);n++){
+     const a=n*.29;
+     for(const j of [centre-.064,centre+.064])
+      poly([[a,j-.024,1],[a+.16,j-.024,1],[a+.16,j+.024,1],[a,j+.024,1]],'#fff');
+    }
+   }
    x.save();x.translate(0,-u);S.filter(o=>o.stop&&o.i<20).forEach(item);x.restore();
    x=front.getContext('2d');x.clearRect(0,0,w,h);S.filter(o=>o.j>0).forEach(item)
   }
