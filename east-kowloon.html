@@ -1026,7 +1026,16 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
  modal.querySelector('button').onclick=()=>modal.close();
  modal.onclick=e=>{if(e.target===modal)modal.close()};
  document.querySelector('#todayBtn').onclick=show;
- show();
+ // One opening per tab across all three project pages.
+ const seenKey='media-review.today.seen';
+ let first=true;
+ try{
+  first=!sessionStorage.getItem(seenKey);
+  sessionStorage.setItem(seenKey,'1');
+ }catch{
+  first=!document.referrer.startsWith(new URL('.',location.href).href);
+ }
+ if(first)show();
  if(location.protocol.startsWith('http'))codes.forEach(async(code,i)=>{
   if(i===local)return;
   try{
