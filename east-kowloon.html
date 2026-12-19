@@ -512,7 +512,7 @@ footer{border-top:1px solid var(--rule)}
 
 
 .mast .home,.mast .sister{font:800 30px/1 var(--display);letter-spacing:-.055em;min-height:52px}
-.mast .hsk{color:#d85514}.mast .kt{color:#006da5;text-decoration:underline;text-decoration-color:#eea51c;text-decoration-thickness:3px;text-underline-offset:4px}
+.mast .hsk{color:#d85514}
 .mast .wrap{gap:24px}.mast .home{margin-right:auto}
 #openPoll,#dismiss{display:flex;align-items:center;gap:7px;font:600 16px var(--display);padding:0 4px;background:none;color:#173e45;border:0;min-height:44px;cursor:pointer}
 #openPoll:hover,.pollRow:hover strong{text-decoration:underline}
@@ -564,12 +564,38 @@ body:has(#poll[open]){overflow:hidden}
 [data-source="www.bastillepost.com"]{--stamp:url(data:image/png;base64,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)}
 [data-source="www.geoengineer.org"]{--stamp:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAADVklEQVQ4jY2TyW8bdRzFvzPzm/F4xss49nhJ7DqOcdwsommLFJBAbYMCKqHihjj0UjiAkBDLhT8AifWEhIRUIRapBw5RDyyiIBVBowjaNHESp3aWOo7teEmceMYzY8/iGQ8X4ERF3/XpfU7vA/CACKUiX97M0w/q/wkCALiRqaO1tbzjsNbsVYW2qagC6H1M/+52xQAAeOv9r7G3L190xk+EustFIZhg3eHVul6cOcXKCABAbMuzYluZlVWjDQANv4fFOphrY++wo15643OHrGqhY8nwXcvI8/u1yus7tewLmiv2/fyfpY/Qt7fux/5YWn03v1U6ZwOySBK1Az4nLOQOMo1WGxNkxdu37eDvy7kCk5hs3V5cenkzcy/mHTmdnjuXWiIuvvjK878u3nmnoxvlQGioLEpKwuNyOwWxM7Jd2Iv7IxHZJmy+WNgOdE18fH313kkP674h9GnATWUY394pnFRVDcZGot+kU/GvEGaC20nBQUsGsPvSVDq64mPII1E68u9XK9OYZWmjo8n3ksnYZ+vr+Qv4VrGadDgYCPq8G0pHsizLAI5jwSRIcNI0EKpEKs36zbHx5NVAILDPUHTtzNnkHkH0YkKrQyKd4nDTQZk0w4Zrx9rZHqKA4rwg1y1AtBsLcgMrj06cvuqNc/jydnvSx0f4AT83V29tXuYiwxbx2KXXpgRRPo+clOtQMk5pRo/raSo0jmRAtklQmE0CjqKlg+rsTqn9NLKckZ4qXsgV6zyJsxT28bWVK0vruS+3RBFcjAtIVQLalCw3yxqAmLbS1RUn6vr7lujTMb7MUKE9XKu4LEynCXcMIbfV3fVQ9iFLIR7vKVjUgxrPPDnzqdGzmpLRDzVls5+IuBwTMXKqWOtcL1RbNdDDajQaVlsGFkFdXagUd3cL0dFHMrVy5dlUavin809Nf7JwNzeWz2YnWoI6QPTDwnPTj9/iefxO7v6P1gdvXtH+fnIGpcfjkfmbK4Kum79YPXNmcHDot8Zxh7ybzR9lNzavW6bdF6UuxEJz1n+64PUFR7hAaLJ+cEwyFA3R6HB9OuXRAKDxfyIBAOAsotb8TkRaUnP2ibETX0z60eLDDP8F8DSejQ8GXk0nhj58aebMDwyy2Z8XdvCHBfwFu9CQ1FPyId4AAAAASUVORK5CYII=)}
 [data-source="www.ourchinastory.com"]{--stamp:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAXVBMVEX////4+fn7+/z09fbY3N/j5uje4uTo6+yjrrTt7/DN09axur+HlZ28xMjw8vPHztF2ho+ZpayQnaRVanZjdoB8jJRpe4VvgYups7hccHpFXmsxTVs/WGVMY27Dyc55TDlMAAADtUlEQVR4nO2XaZPbKBCGOSUENKiR0DE74f//zG1kO5XdOTJJlSv50E+55AO5+3VfYCEYhmEYhmEYhmEYhmEYhmEYhmGYvxE1eT+oDxYn37L9gg096Y9M/IQJSjnAleE9sxkdeO/CT2yPgFhizL/j39cAWAoAvl3TGL0USuhK6uTHNkwFm3SCPf2yexVmQ1dl5vmtgLGiUq3HP3oB9UMFZr2ip038dQHHds+vXY6HpnxPhopFCh/Ir9kns4TuI4zvGAnnpc0Ek9x0/y68d+Nb8vJImycHVEVSimHLt98aekQBpM6717VoemcpXkkom3ra/cOKOWPwoxSTKS/eTJacm9XoL/ifNnd7IXNZvKlDKofAPV41Z9fuQYbg0Ihj9ziP2SXRyoinV7DHs6+r7mdwdV1nY8+Fyhm2f3AqNVLEDFqR26cBuCfAg9uHrWh8pZLHb1cO8nqVvpwmisqK+OrMifTTEF9QhS3DMuikoFxB12Pe6rA1Lae5YDxCXEYx7bu+pe4jXH2EAlaocwovMKDZm9CQRKiP3kuyri3OMlY1nSfWWYbN2gUmR0HfHpkIM1IdT7Fo58JAH8s6j22Jn3SPwEflh621xfgFLQ45quRAUQncBQyuLW04PazWutczRw9nnmq1LgtDDdwT0TPmohFTOW1wQ4IiEm4U2NV84p9E96syhb6aK4TdOdtfYCaLZrmyp7Pz9aAkuEJ3+G9tnPEowYWKVMCp1KuMZN5xjC042BEpKRBpuMwH5fPTEaYRvQ9YgMKUwCvfm0e2cOulsBRo4WhJNyWUNylQij21aaYWoEK/6sfifGQ4SvFKGPBa5dbLUgNM2ic7vzdff1TgW/PDBw2jTDjATP/78D9P3YQ9NjD2e6bVj3eUQ/w5xmCw/EH/lDSErwyjZ0p4tgOp9SDkzU3S9vt5YJwey53nyVANczF41bl0uUC4R/y4NhgVnHPo8LcOCV8C5m1ft23vCkycond9JpkjzDGEQaUIGbY9uqcJCCFGmkM0xIQsaOYABzXjgVBLq6ASuhjXOj9PgLaVfCDtw31mOdpE+0A7skIQrgsotUb3zFHQYp3n0k9UgE6F27Z3VLfTowvAucYYnidAxlI2vI5yVHDCx6sGAUx0w+FVKrRv7vGJNaDI/hlXdxcgKAW3ILhrF0sl+FLq/LwIqBpLLPu1pR90HeJ1hhK9BrqASicTitHzIiCGpJQar01x7GfQdP93Y68DqTJaKnlfZxiGYRiGYRiGYRiGYRiGYRiGYf4e/gUkmjBpU+ChjwAAAABJRU5ErkJggg==)}
+</style><style>.mast a.kt,.mast a.kt:hover{gap:0;color:#006da5;text-decoration:none}
+.mast a.kt span{color:#efad12}
+#todayBtn,#daily button{border:0;background:transparent;padding:0;color:#153e46;cursor:pointer;font:600 16px var(--display);min-height:44px}
+#todayBtn:hover{text-decoration:underline}
+@media(max-width:520px){.mast .wrap{gap:clamp(7px,3vw,14px)}#todayBtn,#openPoll{font-size:14px}#openPoll{padding:0;gap:4px}}
+@media(max-width:350px){#openPoll i{display:none}}
+html:has(#daily[open]){overflow:hidden}
+#daily{box-sizing:border-box;width:min(1060px,94vw);max-width:none;max-height:86dvh;margin:auto;background:#fcfefb;border:0;border-radius:0;color:#153e46;padding:0;overscroll-behavior:contain;font-family:var(--display)}
+#daily::backdrop{background:#0a303b66;backdrop-filter:blur(5px)}
+#daily header{position:sticky;top:0;background:#fcfefb;display:flex;align-items:center;justify-content:space-between;padding:20px 26px 16px;border-bottom:1px solid #c7d8d4;z-index:1}
+#daily h2{font:800 30px/1.15 var(--display);letter-spacing:-.04em;margin:0}
+#daily time,#daily small{font-size:13px;font-weight:600;color:#516968}
+#daily button{font-size:28px;width:44px}
+#daily .digest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:22px 0 26px}
+#daily section{padding:0 25px;min-width:0}
+#daily section+section{border-left:1px solid #cedbd7}
+#daily h3{font:800 21px/1.25 var(--display);letter-spacing:-.03em;margin:0 0 6px;color:#ce5012}
+#daily .KT h3{color:#006da5}#daily .EK h3{color:#73398a}
+#daily h3 span{font-size:15px;margin-left:9px}
+#daily a{display:block;text-decoration:none;font-size:17px;line-height:1.45;font-weight:700;padding:13px 0;color:inherit;overflow-wrap:anywhere}
+#daily a+a,#daily details{border-top:1px solid #d3dfda}
+#daily a:hover{text-decoration:underline}
+#daily small{display:block;margin-bottom:4px}
+#daily a span,#daily p{display:block;font-size:14px;color:#496561;line-height:1.5;font-weight:500;margin:6px 0 0}
+#daily summary{cursor:pointer;padding:12px 0;font-size:14px;color:#076777}
+@media(max-width:760px){#daily .digest{grid-template-columns:1fr;padding:0 18px}#daily section{padding:16px 0}#daily section+section{border:0;border-top:1px solid #aac2ba}#daily header{padding:14px 18px}#daily h2{font-size:25px}#daily a{font-size:16px;padding:9px 0}#daily h3{font-size:19px}}
 </style></head>
 <body>
 <div id="s6" aria-hidden="true"><div class="art"></div></div>
 <div id="top"></div><div class="mast"><div class="wrap"><a class="home ek" href="#top" aria-label="EK · Back to top">E<span>K</span></a>
- <button id="openPoll" aria-haspopup="dialog" aria-controls="poll"><i aria-hidden="true"></i>Poll</button>
- <a class="sister hsk" href="index.html" aria-label="Open HSK">HSK</a> <a class="sister kt" href="kai-tak.html" aria-label="Open KT">KT</a></div></div>
+ <button id="todayBtn" aria-haspopup="dialog" aria-controls="daily">Today</button> <button id="openPoll" aria-haspopup="dialog" aria-controls="poll"><i aria-hidden="true"></i>Poll</button>
+ <a class="sister hsk" href="index.html" aria-label="Open HSK">HSK</a> <a class="sister kt" href="kai-tak.html" aria-label="Open KT">K<span>T</span></a></div></div>
 <dialog id="poll" aria-labelledby="pollTitle"><h2 id="pollTitle">EK · Poll<button id="dismiss" aria-label="Close poll">×</button></h2><div id="pollRows"></div><p>Sampled comments. Negative includes concerns.</p></dialog>
 <header id="cover"><div class="hero wrap"><div><div class="kicker"><time datetime="2026-12-19T07:59:00+08:00">Updated: 7:59am 19 December 2026</time></div>
 <h1>East Kowloon <span>SGMTS</span></h1><p>Since tender invitation · <a href="https://www.info.gov.hk/gia/general/202607/17/P2026071700221p.htm" style="display:inline;background:none;box-shadow:none;padding:0;border:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" target="_blank" rel="noopener noreferrer">17 July 2026</a></p></div>
@@ -952,4 +978,65 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
    if (stamp) entry.dataset.source = stamp;
  }
 }
-</script></body></html>
+</script><dialog id="daily" aria-labelledby="dailyTitle">
+<header><div><h2 id="dailyTitle">Today’s news</h2><time></time></div><button aria-label="Close today's news" autofocus>×</button></header>
+<div class="digest"></div>
+</dialog>
+<script>
+(()=>{
+ const modal=document.querySelector('#daily'),grid=modal.querySelector('.digest');
+ const projects=['Hung Shui Kiu','Kai Tak','East Kowloon'], codes=['HSK','KT','EK'];
+ const cache=[[["2026-12-19", "明報", "洪厦集運招標 撥地資助值26億 公帑貼14億建路車廠准轉租 3招「增投資吸引力」", "https://news.mingpao.com/pns/%e6%b8%af%e8%81%9e/article/20261219/s00002/1797618218136/%e6%b4%aa%e5%8e%a6%e9%9b%86%e9%81%8b%e6%8b%9b%e6%a8%99-%e6%92%a5%e5%9c%b0%e8%b3%87%e5%8a%a9%e5%80%bc26%e5%84%84-%e5%85%ac%e5%b8%91%e8%b2%bc14%e5%84%84%e5%bb%ba%e8%b7%af%e8%bb%8a%e5%bb%a0%e5%87%86%e8%bd%89%e7%a7%9f-3%e6%8b%9b%e3%80%8c%e5%a2%9e%e6%8a%95%e8%b3%87%e5%90%b8%e5%bc%95%e5%8a%9b%e3%80%8d", "田心路住宅地業界估值至少26億元。政府另負擔約14億元道路工程，專營公司可轉租部分車廠用地增加收入。", "zh-HK"], ["2026-12-19", "明報", "與洪前鐵路屯馬線匯聚 議員關注「真空期」區內配套", "https://news.mingpao.com/pns/%e6%b8%af%e8%81%9e/article/20261219/s00002/1797618218597/%e8%88%87%e6%b4%aa%e5%89%8d%e9%90%b5%e8%b7%af%e5%b1%af%e9%a6%ac%e7%b7%9a%e5%8c%af%e8%81%9a-%e8%ad%b0%e5%93%a1%e9%97%9c%e6%b3%a8%e3%80%8c%e7%9c%9f%e7%a9%ba%e6%9c%9f%e3%80%8d%e5%8d%80%e5%85%a7%e9%85%8d%e5%a5%97", "議員關注集運、屯馬線與港深西部鐵路分階段通車期間的接駁。", "zh-HK"], ["2026-12-19", "明報", "拆局：業界未料港鐵失啟德 政府引競爭或增投標意欲", "https://news.mingpao.com/pns/%e6%b8%af%e8%81%9e/article/20261219/s00002/1797618218711/%e6%8b%86%e5%b1%80-%e6%a5%ad%e7%95%8c%e6%9c%aa%e6%96%99%e6%b8%af%e9%90%b5%e5%a4%b1%e5%95%9f%e5%be%b7-%e6%94%bf%e5%ba%9c%e5%bc%95%e7%ab%b6%e7%88%ad%e6%88%96%e5%a2%9e%e6%8a%95%e6%a8%99%e6%84%8f%e6%ac%b2", "綠色智軌表示會研究洪水橋標書。業界料啟德招標結果吸引更多供應商來港合作。", "zh-HK"], ["2026-12-19", "City Sight", "一條洪水橋集運線，政府送地又貼路，換來什麼？", "https://www.citysight.net/stories/2026-12-19-02-mobility-41e9af", "評析政府承擔道路成本、批地及車廠轉租安排，並追問公共回報。", "zh-HK"], ["2026-12-19", "文匯報", "洪水橋西線項目招標AI調控燈號免塞車10車站組成三線匯聚排水系統按「21世紀末」標準設計", "https://news.google.com/rss/articles/CBMid0FVX3lxTE5lNWN2dUJMNEw3WjdOSE5meFFhU2YwbWctdmZRRzUtX1NybklFZjdHQmxGWTNqejg0Nm9mRDV1TTFROGxuUENpTWxJQ0ZWSzZuMV8tdmRUNV9uVmNwdi1MZEJ2SjFyU3ZjcFJzZXF3VGNFTjVCaXdZ?oc=5", "報道智能燈號、十站布局及排水設計。", "zh-HK"], ["2026-12-19", "大公報", "洪水橋西線招標細節", "https://news.google.com/rss/articles/CBMidEFVX3lxTFBhcjM0RTFHTElKZWdEbFM2M2I0QmNRMjNwTGpYc3U2QXU3al9fY05yRzhFRGVDSXVpc1FkbnFiWW5IQWp5UHp1ZGJNdzlNVlI2aWI1T0VTUXNteFZ3eHNMbm5OWkh2OFA1aEFiOWRXOUZzdmZY?oc=5", "整理西線招標條件。", "zh-HK"], ["2026-12-19", "星島頭條", "洪水橋西線綠運招標撥住宅地資助發展", "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNWXdma0ZJdnFxSHFsSjhiakZCdUdnVDhVRzFjaXJ6SUVaT181T1UwZTdpX3FVbHhjYVBzbnNJUURXajlRa3BWODBYYUx3bVFlRmlmOWVTdFJ1SWZNZ2IwcjhxSzl5cUJuWEVqLTdSRnMwS0pSWTFqcW1tSXdXQVlEY29QdUZSWE8zdHZmUzdsWTE2WVd5MHBKMXFvY1E0YjYySVMyY0c4bTFVMV9Rb3haNFpTeDItV1VIcTF5ZWtQRF8wamFac2JGR2FOVHBPbEdKeldTaUJTRXcwYmtwVTRRdWRMSllseWtZNG9GT2FUcmdNOHg2Q1lJeWhxcUI1TDFvNldJb1pZQ1l2VjZUZjcwcGJaeWh0S2RLU3QxanFScjRMakZpQjdsU2ZoWQ?oc=5", "聚焦住宅地資助安排。", "zh-HK"], ["2026-12-19", "點新聞", "洪水橋捷運招標料2031年通車", "https://news.google.com/rss/articles/CBMiekFVX3lxTE10Z2piTURZUTZsNkd1TzJlLVByclVKVHMtRG9kSjZ6eEFhdnYyM2tvQ3Z2V0NPbk0ya2hXV0VNOU04RTFBRk84MF90U2JaREs1UllNMHo4NFBsYlE2RE0tVGhNci1XWFlrbjd3b3ZVSkF6OTlwS3dkZXVn?oc=5", "介紹西線首階段通車目標。", "zh-HK"], ["2026-12-19", "香港經濟日報", "洪水橋西綫「綠運」招標料2031年通車共10車站批住宅地作財政資助涉1500伙", "https://news.google.com/rss/articles/CBMimwJBVV95cUxQLTlMLVdnaTdqbDhFSk1CaXRSdnQ4MGpIY2dQWnBJNGRlZ2o3X3dyaHRlNU5iWXN2Z0VrVE51U25qVWtNckVaZWZhUTI2N2doSGdGOTBLdklfZG5LbEJzeUJ1MFVjNG1sdnBEdlBqQzAySHg5cnBmZnltOURncG0ybnN0VW5VMnVRdm01SDgzcWhTSGtUdVFSYjZ3NXMyUWhzWjM0TkZoYk5wR2ktNXJkNkZPRjJzZUV4VVJrVzdFZENKb3RxTnBybkc0REoxd0M3LWJPTHhoZTlvcFRKeVpZaklWZUN2bkVGVU1pbEhfQS1KdjdvamZDT3FSWG9IeFFVMEFCTnlHVm1hUzZMMTFKdklKM1lQbXNsZDVR?oc=5", "報道西線全線十站及資助住宅地涉及的單位數目。", "zh-HK"]], [["2026-12-19", "明報", "拆局：業界未料港鐵失啟德 政府引競爭或增投標意欲", "https://news.mingpao.com/pns/%e6%b8%af%e8%81%9e/article/20261219/s00002/1797618218711/%e6%8b%86%e5%b1%80-%e6%a5%ad%e7%95%8c%e6%9c%aa%e6%96%99%e6%b8%af%e9%90%b5%e5%a4%b1%e5%95%9f%e5%be%b7-%e6%94%bf%e5%ba%9c%e5%bc%95%e7%ab%b6%e7%88%ad%e6%88%96%e5%a2%9e%e6%8a%95%e6%a8%99%e6%84%8f%e6%ac%b2", "綠色智軌表示會研究洪水橋標書。業界料啟德招標結果吸引更多供應商來港合作。", "zh-HK"], ["2026-12-19", "City Sight", "一條洪水橋集運線，政府送地又貼路，換來什麼？", "https://www.citysight.net/stories/2026-12-19-02-mobility-41e9af", "以啟德與洪水橋比較，討論土地發展權如何補貼集運項目。", "zh-HK"]], [["2026-12-19", "City Sight", "一條洪水橋集運線，政府送地又貼路，換來什麼？", "https://www.citysight.net/stories/2026-12-19-02-mobility-41e9af", "將東九龍列為採用土地資助模式的先例，對照洪水橋新安排。", "zh-HK"]]];
+ const local=2;
+ const dateKey=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Hong_Kong'});
+ const label=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',dateStyle:'long'});
+ const pick=doc=>[...doc.querySelectorAll('#traditional article,#social article')].map(a=>{
+  const p=a.querySelector('.story p')?.cloneNode(true);p?.querySelectorAll('a').forEach(l=>l.remove());
+  const link=a.querySelector('h3 a');
+  return [a.querySelector('time')?.dateTime.slice(0,10),a.querySelector('.by b')?.textContent,link.textContent.replace('↗','').trim(),link.href,p?.textContent.trim(),a.lang];
+ });
+ function render(i){
+  const column=grid.children[i], rows=cache[i].filter(r=>r[0]===modal.querySelector('time').dateTime);
+  const h=document.createElement('h3');h.textContent=projects[i];
+  const count=document.createElement('span');count.textContent=rows.length;h.append(count);
+  const more=document.createElement('details'),summary=document.createElement('summary');
+  summary.textContent='Show '+(rows.length-2)+' more';more.append(summary);
+  const expanded=column.querySelector('details')?.open;column.replaceChildren(h);
+  if(!rows.length){const p=document.createElement('p');p.textContent='No items recorded today.';column.append(p)}
+  rows.forEach(([date,source,title,url,desc,lang],n)=>{
+   if(!url.startsWith('https://'))return;
+   const link=document.createElement('a'),by=document.createElement('small');
+   by.textContent=source+' ↗';link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.lang=lang;
+   link.append(by,title);
+   if(i && desc && cache[0].some(r=>r[3]===url)){
+    const note=document.createElement('span');note.textContent=desc;link.append(note)
+   }
+   (n<2?column:more).append(link);
+  });
+  if(rows.length>2){column.append(more);more.open=!!expanded;more.ontoggle=()=>summary.textContent=more.open?'Show less':'Show '+(rows.length-2)+' more'}
+ }
+ function show(){
+  const now=new Date(),stamp=modal.querySelector('time');
+  stamp.dateTime=dateKey.format(now);stamp.textContent=label.format(now)+' · Hong Kong';
+  grid.replaceChildren();
+  codes.forEach((code,i)=>{const col=document.createElement('section');col.className=code;grid.append(col);render(i)});
+  modal.showModal();modal.scrollTop=0;
+ }
+ cache[local]=pick(document);
+ modal.querySelector('button').onclick=()=>modal.close();
+ modal.onclick=e=>{if(e.target===modal)modal.close()};
+ document.querySelector('#todayBtn').onclick=show;
+ show();
+ if(location.protocol.startsWith('http'))codes.forEach(async(code,i)=>{
+  if(i===local)return;
+  try{
+   const res=await fetch(document.querySelector('.mast .'+code.toLowerCase()).href,{cache:'no-cache'});
+   if(!res.ok)return;
+   const template=document.createElement('template');template.innerHTML=await res.text();
+   const items=pick(template.content);
+   if(items.length){cache[i]=items;render(i)}
+  }catch{/* Keep the embedded edition offline. */}
+ });
+})();
+</script>
+</body></html>
